@@ -1,51 +1,65 @@
-# 🎓 Atatürk Üniversitesi İŞKUR Kura Sonuçları Takip & WhatsApp Bildirim Sistemi
+<a id="top"></a>
 
-Bu sistem, **Atatürk Üniversitesi İŞKUR Gençlik Programı** kura sonuçları ve duyuruları yayınlandığı anda **bilgisayarınız kapalı olsa bile** 7/24 bulut üzerinde (GitHub Actions) kontrol ederek **WhatsApp** üzerinden size anında mesaj gönderir.
+# Atatürk University İŞKUR Announcement Tracker & Notification Bot
 
-## 🔍 Neleri Takip Eder?
-1. **Atatürk Üniversitesi Resmi Duyuru & Haber Sistemi (`atauni.edu.tr`)**: Ana sayfa, Tüm Duyurular, SKS Daire Başkanlığı ve Öğrenci İşleri API'lerini doğrudan tarar. Duyuru içerisindeki **PDF / Excel (Asil & Yedek isim listesi)** dosyalarını otomatik algılar ve WhatsApp mesajına ekler.
-2. **Google Haberler RSS Akışı**: Basına yansıyan gerçek kura sonucu haberlerini yakalar (*"açıklandı mı?", "ne zaman?"* gibi sahte/clickbait haberleri otomatik filtreler).
-3. **Tekrarlı Mesaj Koruması (`seen_items.json`)**: Aynı duyuru için size yalnızca **1 kez** mesaj atar. *(2 Kasım 2026 tarihli protokol haberi `wp-29703` önceden kaydedilmiştir, yalnızca yeni gelecek duyurularda bildirim atar.)*
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/Automation-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
+![Notifications](https://img.shields.io/badge/Alerts-WhatsApp%20%7C%20Telegram-25D366?logo=whatsapp&logoColor=white)
+
+> 🇬🇧 **English** | [🇹🇷 Türkçe](#-türkçe)
+
+A serverless 24/7 monitoring bot powered by **GitHub Actions** that tracks **Atatürk University İŞKUR Youth Program** lottery results and official announcements—even when your computer is off—and delivers instant notifications via **WhatsApp** or **Telegram**.
+
+## What It Monitors
+
+1. **Atatürk University Official Announcement & News APIs (`atauni.edu.tr`):** Directly checks the homepage, All Announcements, SKS Department, and Student Affairs endpoints. Automatically detects attached **PDF / Excel result lists** and includes them in the alert.
+2. **Google News RSS Feed:** Captures verified press announcements while filtering out clickbait headlines (*"has it been announced?"*, *"when?"*).
+3. **Deduplication State (`seen_items.json`):** Guarantees each announcement triggers only **one** notification.
+
+## Quick Setup (3 Minutes)
+
+### Step 1 — Choose a Notification Channel
+
+- **Option A — Green-API (WhatsApp, Free Developer Plan):**
+  1. Register at [console.green-api.com](https://console.green-api.com/) and create a free **Developer** instance.
+  2. Scan the QR code from WhatsApp (*Linked Devices → Link a Device*).
+  3. Add GitHub Repository Secrets: `WHATSAPP_PHONE`, `GREENAPI_INSTANCE_ID`, `GREENAPI_API_TOKEN`.
+- **Option B — Telegram Bot (Fastest Setup):**
+  1. Create a bot via **`@BotFather`** (`/newbot`) and copy the token (`TELEGRAM_BOT_TOKEN`).
+  2. Start the bot, then retrieve your numeric ID from **`@userinfobot`** (`TELEGRAM_CHAT_ID`).
+  3. Add both as GitHub Repository Secrets.
+- **Option C — CallMeBot (Optional Legacy WhatsApp Gateway):**
+  Add `WHATSAPP_PHONE` (with country code) and `CALLMEBOT_APIKEY`.
+
+### Step 2 — Deploy via GitHub Actions
+
+1. Fork or upload `notifier.py`, `seen_items.json`, and `.github/workflows/check_iskur.yml` to a GitHub repository.
+2. Go to **Settings → Secrets and variables → Actions** and add the secrets from Step 1.
+
+### Step 3 — Send a Test Alert
+
+1. Open the **Actions** tab and select **"Atatürk Üniversitesi İŞKUR Kura Takip ve WhatsApp Bildirim"**.
+2. Click **Run workflow**, set `test_mode` to **`true`**, and run.
+3. Once verified, the workflow automatically polls every 10 minutes.
 
 ---
 
-## 🚀 3 Dakikada Kurulum Rehberi
+## 🇹🇷 Türkçe
 
-### 1. Adım: Bildirim Kanalı Seçimi (Ücretsiz & Kota Sınırı Olmayan Yöntemler)
+[⬆️ Back to English / İngilizce'ye Dön](#top)
 
-CallMeBot'un ücretsiz sunucuları dolu (`This Bot is full`) olduğunda aşağıdaki **2 ücretsiz ve anında çalışan** yöntemden birini kullanabilirsiniz:
+Bu sistem, **Atatürk Üniversitesi İŞKUR Gençlik Programı** kura sonuçları ve duyuruları yayınlandığı anda **bilgisayarınız kapalı olsa bile** 7/24 bulut üzerinde (**GitHub Actions**) kontrol ederek **WhatsApp** veya **Telegram** üzerinden anında bildirim gönderir.
 
-#### Seçenek A: Green-API ile WhatsApp Bildirimi (Tamamen Ücretsiz, Kredi Kartı İstemez)
-1. [console.green-api.com](https://console.green-api.com/) adresinden ücretsiz kayıt olun.
-2. **Create an instance** butonuna tıklayıp ücretsiz **Developer (Free)** paketini seçin.
-3. Açılan ekranda size verilen **`idInstance`** ve **`apiTokenInstance`** değerlerini kopyalayın.
-4. Aynı sayfada **Get QR** butonuna basıp, tıpkı bilgisayarda WhatsApp Web açar gibi telefonunuzun WhatsApp uygulamasından (*Bağlı Cihazlar -> Cihaz Bağla*) QR kodu okutun.
-5. GitHub Secrets kısmına şu 3 değeri ekleyin:
-   - `WHATSAPP_PHONE`: Telefon numaranız (Örn: `+905551234567`)
-   - `GREENAPI_INSTANCE_ID`: Aldığınız `idInstance` numarası
-   - `GREENAPI_API_TOKEN`: Aldığınız `apiTokenInstance` kodu
+### Neleri Takip Eder?
+1. **Atatürk Üniversitesi Resmi Duyuru & Haber Sistemi (`atauni.edu.tr`):** Ana sayfa, Tüm Duyurular, SKS Daire Başkanlığı ve Öğrenci İşleri API'lerini doğrudan tarar. Duyuru içerisindeki **PDF / Excel (Asil & Yedek isim listesi)** dosyalarını otomatik algılar ve mesaja ekler.
+2. **Google Haberler RSS Akışı:** Gerçek kura sonucu haberlerini yakalar; sahte/clickbait haberleri otomatik filtreler.
+3. **Tekrarlı Mesaj Koruması (`seen_items.json`):** Aynı duyuru için yalnızca **1 kez** bildirim gönderir. *(2 Kasım 2026 tarihli protokol haberi `wp-29703` önceden kaydedilmiştir.)*
 
-#### Seçenek B: Telegram Bot ile Bildirim (En Hızlısı - 1 Dakika Sürer, Asla Dolu Olmaz)
-1. Telegram'da arama kısmına **`@BotFather`** yazıp onaylı bota girin ve `/newbot` yazın.
-2. Botunuza bir isim ve sonu `bot` ile biten bir kullanıcı adı verin. Size verdiği **HTTP API Token** kodunu kopyalayın (`TELEGRAM_BOT_TOKEN`).
-3. Oluşturduğunuz botun linkine tıklayıp **Başlat (Start)** butonuna basın.
-4. Telegram'da **`@userinfobot`** adresine gidip Başlat'a basın; size verdiği **`Id`** numarasını kopyalayın (`TELEGRAM_CHAT_ID`).
-5. GitHub Secrets kısmına `TELEGRAM_BOT_TOKEN` ve `TELEGRAM_CHAT_ID` olarak bu iki değeri ekleyin.
+### 3 Dakikada Kurulum Rehberi
 
----
-
-### 2. Adım: Projeyi GitHub'a Yükleme (Bilgisayar Kapalıyken 7/24 Çalışması İçin)
-1. [GitHub](https://github.com/new) üzerinden yeni bir depo (repository) oluşturun (Örn: `atauni-iskur-bildirim`).
-2. Bu klasördeki dosyaları (`notifier.py`, `seen_items.json`, `.github/workflows/check_iskur.yml`) deponuza yükleyin.
-3. GitHub deponuzda üst menüden **Settings** -> sol menüden **Secrets and variables** -> **Actions** sayfasına girin.
-4. **New repository secret** butonuna tıklayarak şu 2 bilgiyi ekleyin:
-   - **`WHATSAPP_PHONE`**: Telefon numaranız (Ülke koduyla birlikte, örn: `+905551234567`)
-   - **`CALLMEBOT_APIKEY`**: 1. adımda WhatsApp'tan size gelen API şifresi (örn: `1234567`)
-
----
-
-### 3. Adım: Test Mesajı Gönderme
-1. GitHub deponuzda üstteki **Actions** sekmesine tıklayın.
-2. Soldan **"Atatürk Üniversitesi İŞKUR Kura Takip ve WhatsApp Bildirim"** iş akışını seçin.
-3. Sağ taraftaki **Run workflow** butonuna tıklayıp `test_mode` seçeneğini **`true`** yapın ve yeşil **Run workflow** tuşuna basın.
-4. Birkaç saniye içinde WhatsApp'ınıza test mesajı gelecektir! Bundan sonra sistem her 10 dakikada bir otomatik olarak kontrol yapacaktır.
+1. **Bildirim Kanalı Seçimi:**
+   - **Seçenek A — Green-API (WhatsApp, Ücretsiz):** [console.green-api.com](https://console.green-api.com/) üzerinden ücretsiz *Developer* instance oluşturup QR kodu telefonunuzdan okutun. GitHub Secrets olarak `WHATSAPP_PHONE`, `GREENAPI_INSTANCE_ID` ve `GREENAPI_API_TOKEN` ekleyin.
+   - **Seçenek B — Telegram Bot (En Hızlısı):** `@BotFather` ile bot oluşturup `TELEGRAM_BOT_TOKEN` alın, `@userinfobot` ile `TELEGRAM_CHAT_ID` öğrenin ve GitHub Secrets olarak ekleyin.
+   - **Alternatif (CallMeBot):** `WHATSAPP_PHONE` ve `CALLMEBOT_APIKEY` secret'larını tanımlayın.
+2. **GitHub Actions Kurulumu:** `notifier.py`, `seen_items.json` ve `.github/workflows/check_iskur.yml` dosyalarını deponuza yükleyin ve **Settings → Secrets and variables → Actions** altından anahtarlarınızı ekleyin.
+3. **Test Mesajı:** **Actions** sekmesinde ilgili iş akışını seçip **Run workflow** → `test_mode: true` ile test edebilirsiniz. Sonrasında sistem her 10 dakikada bir otomatik kontrol yapar.
